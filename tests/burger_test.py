@@ -52,9 +52,9 @@ class TestBurger:
     @pytest.mark.parametrize(
     "bun_price, ingredient_prices, expected_price",
     [
-        (100, [150], 200),          # только булка
-        (100, [50], 100),        # один ингредиент
-        (335, [200, 200], 115),  # несколько ингредиентов
+        (100, [], 200),          # только булка
+        (100, [50], 250),        # один ингредиент
+        (100, [200, 200], 600),  # несколько ингредиентов
     ],
 )
     def test_get_price(self, burger, bun_price, ingredient_prices, expected_price):
@@ -68,3 +68,29 @@ class TestBurger:
             burger.add_ingredient(ingredient)
 
         assert burger.get_price() == expected_price
+
+
+    def test_get_receipt(self, burger):
+        bun = Mock()
+        ingredient = Mock()
+
+        bun.get_name.return_value = "булка"
+        bun.get_price.return_value = 100
+
+        ingredient.get_type.return_value = "SAUCE"
+        ingredient.get_name.return_value = "помидор"
+        ingredient.get_price.return_value = 150
+
+        burger.set_buns(bun)
+        burger.add_ingredient(ingredient)
+        actual_result = burger.get_receipt()
+
+        expected_receipt = (
+            "(==== булка ====)\n"
+            "= sauce помидор =\n"
+            "(==== булка ====)\n"
+            "\n"
+            "Price: 350" 
+        )
+
+        assert expected_receipt == actual_result
