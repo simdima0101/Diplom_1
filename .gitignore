@@ -1,0 +1,16 @@
+# виртуальное окружение
+venv/
+.venv/
+
+# кеш Python и pytest
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# служебный файл pytest-cov
+.coverage
+
+# настройки редактора и macOS
+.vscode/
+.idea/
+.DS_Store
