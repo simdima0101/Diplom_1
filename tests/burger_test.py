@@ -1,14 +1,11 @@
 import pytest
 from unittest.mock import Mock
 
-from praktikum.bun import Bun
-from praktikum.burger import Burger
-
 
 class TestBurger:
 
     def test_create_burger(self, burger):
-        assert burger.bun == None
+        assert burger.bun is None
         assert burger.ingredients == []
 
 
@@ -27,7 +24,7 @@ class TestBurger:
         assert burger.ingredients == [ingredient]
 
 
-    def test_remove_ingridient_from_ingridients(self, burger):
+    def test_remove_ingredient_from_ingredients(self, burger):
         first = Mock()
         second = Mock()
         burger.add_ingredient(first)
@@ -90,7 +87,7 @@ class TestBurger:
             "= sauce помидор =\n"
             "(==== булка ====)\n"
             "\n"
-            "Price: 350" 
+            "Price: 350"
         )
 
-        assert expected_receipt == actual_result
+        assert actual_result == expected_receipt
