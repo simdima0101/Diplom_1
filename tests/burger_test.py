@@ -4,8 +4,11 @@ from unittest.mock import Mock
 
 class TestBurger:
 
-    def test_create_burger(self, burger):
+    def test_new_burger_has_no_bun(self, burger):
         assert burger.bun is None
+
+
+    def test_new_burger_has_no_ingredients(self, burger):
         assert burger.ingredients == []
 
 
